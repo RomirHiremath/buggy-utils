@@ -11,7 +11,4 @@ def parse_csv_row(row: str) -> list[str]:
     Example:
         parse_csv_row("apple, banana ,  cherry") -> ["apple", "banana", "cherry"]
     """
-    # BUG: splits correctly but doesn't strip whitespace from each field,
-    # so parse_csv_row("apple, banana") currently returns
-    # ["apple", " banana"] instead of ["apple", "banana"].
-    return row.split(",")
+    return [field.strip() for field in row.split(",")]
