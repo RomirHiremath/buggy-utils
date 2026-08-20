@@ -23,8 +23,4 @@ def median(values: list[float]) -> float:
     mid = len(ordered) // 2
     if len(ordered) % 2 == 1:
         return ordered[mid]
-    # BUG: for even-length lists this should average ordered[mid-1] and
-    # ordered[mid], but it just returns ordered[mid] (the upper middle
-    # value), which is off by an amount that depends on the data. E.g.
-    # median([1, 2, 3, 4]) currently returns 3 instead of 2.5.
-    return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / 2
