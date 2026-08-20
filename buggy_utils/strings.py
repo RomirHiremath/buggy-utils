@@ -1,5 +1,7 @@
 """String utilities."""
 
+import re
+
 
 def slugify(text: str) -> str:
     """
@@ -10,10 +12,11 @@ def slugify(text: str) -> str:
         slugify("Hello, World!") -> "hello-world"
         slugify("  Multiple   Spaces  ") -> "multiple-spaces"
     """
-    # BUG: doesn't lowercase, doesn't strip punctuation, doesn't collapse
-    # repeated/leading/trailing hyphens. slugify("Hello, World!") currently
-    # returns "Hello,-World!" instead of "hello-world".
-    return text.replace(" ", "-")
+    text = text.lower()
+    text = re.sub(r'[^a-z0-9\s-]', '', text)
+    text = re.sub(r'[\s-]+', '-', text)
+    text = text.strip('-')
+    return text
 
 
 def truncate(text: str, max_length: int, suffix: str = "...") -> str:
@@ -27,7 +30,4 @@ def truncate(text: str, max_length: int, suffix: str = "...") -> str:
     """
     if len(text) <= max_length:
         return text
-    # BUG: slices to max_length and then appends the suffix on top, so the
-    # result is actually max_length + len(suffix) characters long -- longer
-    # than the caller asked for. Should reserve room for the suffix instead.
-    return text[:max_length] + suffix
+    return text[:max_length - len(suffix)] + suffix
