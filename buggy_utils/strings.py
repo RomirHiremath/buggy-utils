@@ -1,4 +1,5 @@
 """String utilities."""
+import re
 
 
 def slugify(text: str) -> str:
@@ -27,7 +28,5 @@ def truncate(text: str, max_length: int, suffix: str = "...") -> str:
     """
     if len(text) <= max_length:
         return text
-    # BUG: slices to max_length and then appends the suffix on top, so the
-    # result is actually max_length + len(suffix) characters long -- longer
-    # than the caller asked for. Should reserve room for the suffix instead.
-    return text[:max_length] + suffix
+    # Reserve room for the suffix so the total length does not exceed max_length.
+    return text[:max_length - len(suffix)] + suffix
